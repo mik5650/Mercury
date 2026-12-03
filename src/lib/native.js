@@ -135,3 +135,14 @@ export async function shareImage(name, blob, title) {
   }
   return saveFile(name, blob, "image/png");
 }
+
+// Shares plain text (grocery list): Android share sheet, else the clipboard.
+// Returns "shared" | "copied" | "cancelled"; throws when neither is available.
+export async function shareText(text, title) {
+  if (isNative) {
+    try { await Share.share({ title, text, dialogTitle: title }); return "shared"; }
+    catch (e) { if (/cancel/i.test(String(e && e.message))) return "cancelled"; }
+  }
+  if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return "copied"; }
+  throw new Error("no-clipboard");
+}

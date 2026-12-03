@@ -29,6 +29,15 @@ Rebuild after changes: `npm run apk` → `apk/Mercury.apk`. Needs JDK 21 + Andro
 **Keep `signing/` safe and private** — it holds the key that lets new versions install over
 the old one without losing data. It is not in git.
 
+## Meal plan (Meals tab)
+The bulk meal plan (5 meals a day, recipe variants) with sub-tabs:
+- **Aujourd'hui** — today's meals: tick them as eaten (they count toward the day's calories and macros), swap a variant, add extras, water, tonight's prep reminders.
+- **Semaine** — pick a variant per meal per day; **Optimiser** picks the week that lands each day on your calorie and protein targets while keeping variety.
+- **Épicerie** — grocery list computed from the week (1 or 2 weeks), tick in store, share/copy.
+- **Prep** — Sunday and Wednesday prep sessions, batch quantities, storage tips.
+- **Recettes** — adjust quantities to your real products; everything recalculates.
+- **Suivi bulk** — weight trend vs goal, measured rate, and a coach that tells you when to add or remove 200 kcal (it checks you actually ate the plan first).
+
 ## Publish it (GitHub Pages)
 Every push to `main` builds the app and publishes it via `.github/workflows/pages.yml`.
 One-time setup on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
@@ -42,7 +51,7 @@ npm run serve     # http://localhost:5174
 npm run build     # production build → dist/index.html (single file)
 ```
 
-Source lives in `src/`: `screens/` (Today, Train, Progress, Fuel, Body), `sheets/` (modals),
-`ui/` (design kit, icons, anatomy), `lib/` (data, programs). Styles: `src/styles.css`.
+Source lives in `src/`: `screens/` (Today, Train, Progress, Meals, Body), `sheets/` (modals),
+`ui/` (design kit, icons, anatomy), `lib/` (data, programs, mealplan). Styles: `src/styles.css`.
 Data is stored in the browser (`localStorage`, key `mercury_v1`) and migrates automatically from v1/v2.
 The previous version is archived in `mercury-v2-backup.zip`.

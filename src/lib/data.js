@@ -779,7 +779,8 @@ export function greeting(name) {
   return name ? `${part}, ${name}` : part;
 }
 
-export function kcalOf(m) { return Math.round(m.p * 4 + m.c * 4 + m.f * 9); }
+// Logged meal-plan entries carry their label calories (k); everything else uses 4/4/9
+export function kcalOf(m) { return m.k != null ? Math.round(m.k) : Math.round(m.p * 4 + m.c * 4 + m.f * 9); }
 
 // Plain-language observations computed from the log
 export function buildInsights(store) {

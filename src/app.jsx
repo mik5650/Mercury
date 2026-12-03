@@ -8,7 +8,7 @@ import { syncHealth } from "./lib/health.js";
 import { TodayScreen } from "./screens/today.jsx";
 import { TrainScreen } from "./screens/train.jsx";
 import { ProgressScreen } from "./screens/progress.jsx";
-import { FuelScreen } from "./screens/fuel.jsx";
+import { MealsScreen } from "./screens/meals.jsx";
 import { BodyScreen } from "./screens/body.jsx";
 import { SheetRouter } from "./sheets/router.jsx";
 import { Onboarding } from "./sheets/onboarding.jsx";
@@ -22,7 +22,7 @@ const TABS = [
   { id: "today", label: "Today", icon: "home" },
   { id: "train", label: "Train", icon: "dumbbell" },
   { id: "progress", label: "Progress", icon: "chart" },
-  { id: "fuel", label: "Fuel", icon: "fuel" },
+  { id: "meals", label: "Meals", icon: "fuel" },
   { id: "body", label: "Body", icon: "body" },
 ];
 
@@ -34,7 +34,7 @@ function resolveTheme(pref) {
 export function App() {
   const [store, setStoreRaw] = useState(() => loadStore());
   const storeRef = useRef(store);
-  const [tab, setTabRaw] = useState(() => { try { return sessionStorage.getItem("m3_tab") || "today"; } catch { return "today"; } });
+  const [tab, setTabRaw] = useState(() => { try { const t = sessionStorage.getItem("m3_tab"); return t === "fuel" ? "meals" : t || "today"; } catch { return "today"; } });
   const [toast, setToast] = useState(null);
   const toastTimer = useRef(null);
   const [confetti, setConfetti] = useState(false);
@@ -252,7 +252,7 @@ export function App() {
               {tab === "today" && <TodayScreen />}
               {tab === "train" && <TrainScreen />}
               {tab === "progress" && <ProgressScreen />}
-              {tab === "fuel" && <FuelScreen />}
+              {tab === "meals" && <MealsScreen />}
               {tab === "body" && <BodyScreen />}
             </div>
           </div>

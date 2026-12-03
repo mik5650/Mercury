@@ -32,7 +32,7 @@ export function Onboarding() {
   const feats = [
     ["dumbbell", "Log sets in one tap", "Previous numbers, smart progression, auto rest timer."],
     ["chart", "See real progress", "Strength curves, muscle volume, records, streaks."],
-    ["fuel", "Fuel and body", "Macros, water, weight trend, sleep, photos."],
+    ["fuel", "Meal plan and body", "Weekly meal plan, groceries, prep, macros, weight trend, sleep."],
   ];
 
   return (

@@ -43,7 +43,7 @@ export function TodayScreen() {
 
   const rings = [
     { label: "Training", color: "var(--accent)", pct: wk / Math.max(1, S.weeklyGoal), value: `${wk}/${S.weeklyGoal}`, unit: "this week" },
-    { label: "Fuel", color: "var(--carbs)", pct: kcal / Math.max(1, target), value: kcal.toLocaleString(), unit: `/ ${target.toLocaleString()} kcal` },
+    { label: "Calories", color: "var(--carbs)", pct: kcal / Math.max(1, target), value: kcal.toLocaleString(), unit: `/ ${target.toLocaleString()} kcal` },
     { label: "Water", color: "var(--water)", pct: water / Math.max(1, S.waterGoal), value: `${water}/${S.waterGoal}`, unit: "cups" },
   ];
 
@@ -161,11 +161,11 @@ export function TodayScreen() {
         <QuickTile icon="scale" color="var(--protein)" label="Weight" value={lastW ? `${lastW.value}` : "—"} unit={lastW ? S.unit : ""}
           sub={lastW ? (lastW.date === tk ? "Logged today" : `Last ${fmtDate(lastW.date)}`) : "Tap to log"} onClick={() => open("weight")} />
         <QuickTile icon="drop" color="var(--water)" label="Water" value={water} unit={`/ ${S.waterGoal}`} sub="Tap + for a cup"
-          onClick={() => setTab("fuel")}
+          onClick={() => setTab("meals")}
           action={<button className="icon-btn sm round" style={{ background: "var(--water)", color: "#fff" }} aria-label="Add a cup of water"
             onClick={e => { e.stopPropagation(); haptic(10); setStore(p => ({ ...p, water: { ...p.water, [tk]: (p.water[tk] || 0) + 1 } })); flash(`${water + 1} cups today`, { icon: "drop" }); }}>
             <Icon name="plus" size={16} stroke={2.4} /></button>} />
-        <QuickTile icon="fuel" color="var(--carbs)" label="Fuel" value={Math.max(0, target - kcal).toLocaleString()} unit="left" sub={`${meals.length} meal${meals.length === 1 ? "" : "s"} logged`} onClick={() => open("meal")} />
+        <QuickTile icon="fuel" color="var(--carbs)" label="Meals" value={Math.max(0, target - kcal).toLocaleString()} unit="kcal left" sub={`${meals.length} meal${meals.length === 1 ? "" : "s"} logged`} onClick={() => setTab("meals")} />
         <QuickTile icon="moon" color="var(--sleep)" label="Sleep" value={sleep ? sleep.hours : "—"} unit={sleep ? "h" : ""} sub={sleep ? ["", "Poor", "Fair", "OK", "Good", "Great"][sleep.quality] : "Log last night"} onClick={() => open("sleep")} />
       </div>
       <div className="row gap-8" style={{ marginTop: 10 }}>
