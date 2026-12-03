@@ -30,13 +30,14 @@ Rebuild after changes: `npm run apk` → `apk/Mercury.apk`. Needs JDK 21 + Andro
 the old one without losing data. It is not in git.
 
 ## Meal plan (Meals tab)
-The bulk meal plan (5 meals a day, recipe variants) with sub-tabs:
-- **Aujourd'hui** — today's meals: tick them as eaten (they count toward the day's calories and macros), swap a variant, add extras, water, tonight's prep reminders.
-- **Semaine** — pick a variant per meal per day; **Optimiser** picks the week that lands each day on your calorie and protein targets while keeping variety.
-- **Épicerie** — grocery list computed from the week (1 or 2 weeks), tick in store, share/copy.
-- **Prep** — Sunday and Wednesday prep sessions, batch quantities, storage tips.
-- **Recettes** — adjust quantities to your real products; everything recalculates.
-- **Suivi bulk** — weight trend vs goal, measured rate, and a coach that tells you when to add or remove 200 kcal (it checks you actually ate the plan first).
+The bulk meal plan (5 meals a day). By default the same meals every day, which keeps the grocery list short.
+- **Jour** — tick meals as eaten (they count toward the day's calories), extras, water.
+- **Plan** — the day's meals; turn off "Mêmes repas chaque jour" to plan day by day. **Ajuster à mes cibles**
+  picks the meals that land on your calorie and protein targets with the shortest, cheapest list.
+- Tap any meal for its recipe, the other options and adjustable quantities.
+- **Épicerie** — grocery list from the plan (1 or 2 weeks), tick in store, share.
+- **Prep** — Sunday and Wednesday prep with batch quantities.
+- **Suivi** — weight trend vs goal and a coach that says when to add or remove 200 kcal.
 
 ## Publish it (GitHub Pages)
 Every push to `main` builds the app and publishes it via `.github/workflows/pages.yml`.

@@ -491,27 +491,11 @@ img { display: block; }
 @keyframes bump { 0% { transform: scale(1.22); color: var(--accent-ink); } 100% { transform: none; } }
 
 /* ---------- Meal plan ---------- */
-.mp-items { font-size: 12px; margin-top: 2px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.mp-plot { position: relative; height: 130px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end; border-bottom: 1px solid var(--line-2); }
-.mp-bar { position: relative; height: 100%; display: flex; align-items: flex-end; }
-.mp-bar b { display: block; width: 100%; border-radius: 7px 7px 3px 3px; background: var(--card-3); transition: height 0.5s var(--ease), background 0.2s; }
-.mp-bar b.sel { background: var(--accent); }
-.mp-bar b.lo { background: var(--warn); }
-.mp-bar b.hi { background: var(--fat); }
-.mp-bar b.lo.sel, .mp-bar b.hi.sel { box-shadow: 0 0 0 2px var(--accent) inset; }
-.mp-bar em { position: absolute; left: -4px; right: -4px; text-align: center; font-style: normal; font-size: 10.5px; font-weight: 650; color: var(--t2); font-variant-numeric: tabular-nums; }
-.mp-tgt { position: absolute; left: 0; right: 0; border-top: 1.5px dashed var(--t3); z-index: 1; pointer-events: none; }
-.mp-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; text-align: center; font-size: 11px; font-weight: 600; color: var(--t3); margin-top: 6px; }
-.mp-sel { display: grid; gap: 4px; margin-bottom: 10px; }
-.mp-sel > span { font-size: 12px; font-weight: 600; color: var(--t2); margin-left: 2px; }
-.mp-sel .field { height: 44px; font-size: 14.5px; padding: 0 12px; }
-.mp-mm { display: grid; grid-template-columns: 5.6em minmax(0, 1fr) auto; gap: 8px 10px; align-items: center; font-size: 12.5px; margin-top: 6px; }
-.mp-mm b { font-weight: 600; color: var(--t2); }
 .mp-box { width: 24px; height: 24px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border: 2px solid var(--line-2); color: transparent; transition: background 0.2s, border-color 0.2s, color 0.2s; }
 .mp-box.on { background: var(--good); border-color: var(--good); color: #fff; }
 .mp-steps { margin: 12px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.5; }
 .mp-steps li { margin-bottom: 10px; }
 .mp-steps li::marker { color: var(--t3); font-weight: 600; }
 .mp-kv { margin-top: 6px; }
-.mp-kv > div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+.mp-kv > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
 .mp-kv b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }

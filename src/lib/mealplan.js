@@ -66,7 +66,7 @@ export const ING = {};
 for (const [k, v] of Object.entries(RAW)) ING[k] = { n: v[0], u: v[1], b: v[2], k: v[3], p: v[4], c: v[5], f: v[6], a: v[7], st: !!v[8], step: v[9], h: v[10] || "" };
 
 export const REC = {
-  shake: { A: ["Base", { lait: 500, whey: 1, crea: 5 }], B: ["Shake+ (+200 kcal)", { lait: 750, whey: 1, crea: 5, pb: 1 }] },
+  shake: { A: ["Shake protéiné", { lait: 500, whey: 1, crea: 5 }], B: ["Shake masse (+200 kcal)", { lait: 750, whey: 1, crea: 5, pb: 1 }] },
   bol: {
     A: ["Classique", { yog: 250, ban: 1, gran: 40, gren: 30 }], B: ["Petits fruits", { yog: 250, bleu: 1, gran: 40, amd: 30, chia: 1 }],
     C: ["Tropicale", { yog: 250, mang: 1, gran: 40, mix: 30 }], D: ["Pomme-cannelle", { yog: 250, pom: 1, gran: 30, gren: 30, cann: 1 }],
@@ -85,16 +85,49 @@ export const REC = {
   },
 };
 
-const DEFAULT_WEEK = [["A", "A", "A", "A", "A"], ["A", "B", "A", "B", "A"], ["A", "C", "A", "C", "B"], ["A", "E", "B", "A", "A"], ["A", "A", "B", "D", "C"], ["A", "D", "C", "B", "A"], ["A", "B", "C", "A", "B"]]
-  .map(a => ({ shake: a[0], bol: a[1], diner: a[2], coll: a[3], souper: a[4] }));
-export const defaultWeek = () => DEFAULT_WEEK.map(d => ({ ...d }));
+// Recommended day: same meals every day keeps the grocery list short and cheap.
+// Lunch chicken-rice and supper pasta with meat sauce (cooked in batches of 5).
+export const DEFAULT_DAY = { shake: "A", bol: "A", diner: "B", coll: "B", souper: "A" };
+export const defaultWeek = () => Array.from({ length: 7 }, () => ({ ...DEFAULT_DAY }));
+export const sameEveryDay = week => week.every(w => SLOTS.every(s => (w[s.k] || "") === (week[0][s.k] || "")));
+
+// How to make each meal
+export const HOW = {
+  shake: {
+    A: { steps: ["Verse le lait dans le shaker, ajoute la whey et la créatine.", "Brasse 15 secondes. Bois-le au déjeuner ou en partant au gym."], tip: "La créatine agit par accumulation : l'heure importe peu, la régularité oui." },
+    B: { steps: ["Au mélangeur : lait, whey, créatine et beurre d'arachide.", "Mélange 20 secondes (le beurre d'arachide se mélange mal au shaker)."], tip: "Le moyen le plus simple d'ajouter 200 kcal sans manger plus." },
+  },
+  bol: {
+    A: { steps: ["La veille : yogourt et banane tranchée dans un pot Mason.", "Au moment de manger : verse le sachet granola + noix par-dessus."], tip: "Après le gym : protéines du yogourt, glucides de la banane et de la granola." },
+    B: { steps: ["La veille : yogourt et bleuets surgelés dans le pot (ils dégèlent la nuit et sucrent le yogourt).", "Au moment de manger : granola, amandes et chia."] },
+    C: { steps: ["La veille : yogourt et mangue surgelée dans le pot.", "Au moment de manger : granola et noix par-dessus."] },
+    D: { steps: ["Pomme en dés mélangée au yogourt avec la cannelle.", "Au moment de manger : granola et noix de Grenoble."] },
+    E: { steps: ["Yogourt et banane tranchée dans le pot.", "Au moment de manger : granola et 3 c. à soupe de graines de chanvre (+10 g de protéines)."] },
+  },
+  diner: {
+    A: { steps: ["Four à 425 °F. Patates et carottes en cubes, mélangées avec l'huile, sel, poivre et paprika.", "Hauts de cuisse assaisonnés (ail, paprika, sel) sur une 2e plaque. Brocoli surgelé sur la plaque des légumes à mi-cuisson.", "25–30 min, jusqu'à 74 °C au centre du poulet. Divise en contenants."], tip: "Se prépare le dimanche pour lundi à mercredi." },
+    B: { steps: ["Riz : 1 tasse sec + 2 tasses d'eau donne 3 tasses cuites, 18 min à couvert.", "Hauts de cuisse au four à 425 °F 25 min (ou à la poêle 6 min par côté).", "Brocoli et poivron en lanières rôtis 15 min avec l'huile. Divise en contenants."], tip: "Se prépare le dimanche pour lundi à mercredi, et le mercredi pour jeudi et vendredi." },
+    C: { steps: ["Four à 425 °F. Patates douces en cubes avec un filet d'huile, 15 min.", "Ajoute le saumon (sel, citron, aneth), les haricots verts et les carottes sur la plaque, 12–15 min."], tip: "Saumon cuit : 2–3 jours au frigo maximum." },
+  },
+  coll: {
+    A: { steps: ["Sachet de noix préparé le dimanche, une pomme, 2 fromages ficelle."], tip: "Rien à cuisiner, se transporte bien." },
+    B: { steps: ["Œufs durs cuits le dimanche : 10 min dans l'eau bouillante, puis eau froide. Garde-les dans leur coquille.", "Avec une banane et le sachet d'amandes."], tip: "Les œufs sont la source de protéines la moins chère du plan." },
+    C: { steps: ["Une barre, une banane et le sachet de noix."], tip: "Choisis une barre à 20 g de protéines ou plus et moins de 10 g de sucre." },
+    D: { steps: ["Jerky, sachet de noix et une pomme."], tip: "Le jerky coûte cher : garde-le pour les journées chargées." },
+  },
+  souper: {
+    A: { steps: ["Sauce (le dimanche, recette de 5 portions) : fais revenir 600 g de bœuf, ajoute les ingrédients de ta sauce maison, mijote 30 min.", "Cuis 150 g de pâtes sèches 9–11 min.", "Réchauffe une portion de sauce et brasse une poignée d'épinards dedans. Brocoli au micro-ondes 4 min. Parmesan par-dessus."], tip: "La sauce se congèle 3 mois : une recette = 5 soupers." },
+    B: { steps: ["Fais revenir le bœuf avec le poivron et l'oignon émincés, assaisonnement à tacos.", "Réchauffe les tortillas 20 secondes à la poêle.", "Garnis : fromage, salsa, laitue, tomate et avocat."] },
+    C: { steps: ["Poulet en lanières saisi 5–6 min à feu vif dans l'huile.", "Ajoute les légumes surgelés, 4–5 min.", "Sauce teriyaki, 1 min. Sers sur le riz cuit d'avance."] },
+  },
+};
 
 // Targets from the original bulk plan (≈ 3 120 kcal)
 export const BULK_TARGETS = { p: 190, c: 320, f: 120 };
 export const LB_PER_KG = 2.20462262;
 
 export function freshPlan() {
-  return { week: defaultWeek(), rec: {}, chk: {}, wk: 1, hide: false, startLb: 175, goalLb: 195, rateLb: 0.6, tgtAsked: false };
+  return { week: defaultWeek(), uniform: true, rec: {}, chk: {}, wk: 1, hide: false, startLb: 175, goalLb: 195, rateLb: 0.6, tgtAsked: false };
 }
 export function getPlan(store) {
   const f = freshPlan();
@@ -105,6 +138,8 @@ export function getPlan(store) {
   o.rec = d.rec && typeof d.rec === "object" ? d.rec : {};
   o.chk = d.chk && typeof d.chk === "object" ? d.chk : {};
   o.wk = d.wk === 2 ? 2 : 1;
+  // Plans saved before "same meals every day" existed used a varied week: switch them to the recommended day
+  if (d.uniform === undefined) { o.uniform = true; o.week = defaultWeek(); }
   return o;
 }
 
@@ -167,6 +202,17 @@ export function itemLine(id, q) {
   if (g.u === "ml") return `${nf(q)} ml ${n}`;
   const u = q >= 2 && ["tasse", "poignée", "scoop", "portion"].includes(g.u) ? g.u + "s" : g.u;
   return `${FR[q] || nf(q, 2)} ${u} ${n}`;
+}
+
+// One serving as [name, quantity] for a two-column list: ["Banane", "1"], ["Lait 2 %", "500 ml"]
+export function itemParts(id, q) {
+  const g = ING[id];
+  const one = q <= 1 && ONE[id] ? ONE[id][0].toUpperCase() + ONE[id].slice(1) : g.n;
+  if (g.u === "pincée") return [g.n, "au goût"];
+  if (g.u === "unité") return [one, FR[q] || nf(q, 2)];
+  if (g.u === "g" || g.u === "ml") return [g.n, `${nf(q)} ${g.u}`];
+  const u = q >= 2 && ["tasse", "poignée", "scoop", "portion"].includes(g.u) ? g.u + "s" : g.u;
+  return [g.n, `${FR[q] || nf(q, 2)} ${u}`];
 }
 
 // ---------- Groceries ----------
@@ -243,6 +289,29 @@ export function optimizeWeek(plan, target, jitter = 0.04) {
   return week;
 }
 
+// One day repeated all week: near the calorie and protein targets with the shortest, cheapest list
+const PRICEY = { jerky: 1, saum: 1, barre: 1, mang: 0.5, chan: 0.5, chia: 0.3, avo: 0.3, amd: 0.3, mix: 0.3 };
+export function optimizeDay(plan, target) {
+  const K = Math.max(1, target.k), P = Math.max(1, target.p);
+  let best = null, bestS = Infinity;
+  const walk = (i, cb) => {
+    if (i === SLOTS.length) {
+      let m = { ...Z }; const ids = new Set();
+      for (const s of SLOTS) { const r = recipe(plan, s.k, cb[s.k]); m = addM(m, macros(r.i)); Object.keys(r.i).forEach(id => ING[id].u !== "pincée" && ids.add(id)); }
+      const ek = (m.k - K) / K, ep = (m.p - P) / P;
+      let sc = ek * ek * 100 + (ep < 0 ? ep * ep * 80 : ep * ep * 8) + ids.size * 0.02;
+      ids.forEach(id => { sc += (PRICEY[id] || 0) * 0.1; });
+      if (cb.diner !== "C" && cb.souper === "C") sc += 0.12; // chicken twice a day
+      if (cb.shake === "B") sc += 0.02;
+      if (sc < bestS) { bestS = sc; best = { ...cb }; }
+      return;
+    }
+    for (const c of Object.keys(REC[SLOTS[i].k])) { cb[SLOTS[i].k] = c; walk(i + 1, cb); }
+  };
+  walk(0, {});
+  return best;
+}
+
 // ---------- Prep ----------
 export function prepPlan(plan) {
   const W = plan.week, R = (s, d) => recipe(plan, s, W[d][s]);
@@ -282,8 +351,6 @@ export function tonight(plan, date) {
   const nd = (d + 1) % 7;
   const tomorrowSouper = recipe(plan, "souper", plan.week[nd].souper);
   if (tomorrowSouper && tomorrowSouper.i.sauce && nd > 1) out.push({ icon: "drop", t: "Décongèle la sauce de demain", s: "Sors la portion du congélateur et mets-la au frigo." });
-  const tomorrowBol = recipe(plan, "bol", plan.week[nd].bol);
-  if (tomorrowBol) out.push({ icon: "note", t: `Bol de demain : ${tomorrowBol.n}`, s: "Yogourt et fruits dans un pot Mason, le sachet granola-noix à côté pour qu'il reste croquant." });
   const tomorrowColl = recipe(plan, "coll", plan.week[nd].coll);
   if (tomorrowColl && tomorrowColl.i.oeuf && !pp.eggs) out.push({ icon: "note", t: "Œufs durs pour demain", s: `Fais-en cuire ${tomorrowColl.i.oeuf}.` });
   return out;
