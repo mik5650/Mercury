@@ -33,9 +33,10 @@ export const MARKET_PROGRAMS = [
         { name: "Standing Calf Raise", sets: 3, reps: "10-15", rest: 60, note: "2 s pause at the bottom", primary: ["calf"] },
       ]},
       { label: "Arms", muscle: "bicep", exercises: [
-        { name: "Close-Grip Bench", sets: 3, reps: "8-10", rest: 120, isSuperset: true, nameB: "EZ-Bar Curl", note: "heavy superset", primary: ["tricep", "chest"] },
-        { name: "Incline DB Curl", sets: 3, reps: "10-12", rest: 75, isSuperset: true, nameB: "Overhead Tricep Ext", note: "superset · deep stretch", primary: ["bicep"] },
-        { name: "Cable Curl", sets: 7, reps: "8-12", isSuperset: true, nameB: "Tricep Pushdown", note: "FST-7 superset", primary: ["bicep"] },
+        { name: "EZ-Bar Curl", sets: 3, reps: "8-10", rest: 90, note: "no swing · 3 s lowering", primary: ["bicep"] },
+        { name: "Cable Curl", sets: 7, reps: "8-12", note: "FST-7 · squeeze, full stretch", primary: ["bicep"] },
+        { name: "Overhead Tricep Ext", sets: 3, reps: "8-12", rest: 90, note: "cable or DB · deep stretch", primary: ["tricep"] },
+        { name: "Tricep Pushdown", sets: 7, reps: "8-12", note: "FST-7 · rope, flex hard", primary: ["tricep"] },
         { name: "Seated Calf Raise", sets: 3, reps: "12-15", rest: 45, note: "slow · full stretch", primary: ["calf"] },
       ]},
     ],
