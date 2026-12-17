@@ -103,6 +103,7 @@ export const EXERCISE_LIBRARY = [
   { n: "Pull-up", m: ["lats", "biceps"], eq: "bodyweight" },
   { n: "Chin-up", m: ["lats", "biceps"], eq: "bodyweight" },
   { n: "Lat Pulldown", m: ["lats", "biceps"], eq: "cable" },
+  { n: "Straight-Arm Pulldown", m: ["lats"], eq: "cable" },
   { n: "Cable Row", m: ["lats", "traps"], eq: "cable" },
   { n: "Chest-Supported Row", m: ["traps", "lats"], eq: "machine" },
   { n: "DB Row", m: ["lats", "traps"], eq: "dumbbell" },

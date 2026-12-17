@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useApp, Sheet, Seg, Empty, Stat, NumInput } from "../ui/kit.jsx";
 import { Icon } from "../ui/icons.jsx";
 import { MARKET_PROGRAMS } from "../lib/programs.js";
-import { todayKey, fmtDate, dayKeys, programToWo, withIds, normMuscles, EXERCISE_LIBRARY, MUSCLES, MUSCLE_LABEL } from "../lib/data.js";
+import { todayKey, fmtDate, dayKeys, programToWo, withIds, normMuscles, estimateMinutes, EXERCISE_LIBRARY, MUSCLES, MUSCLE_LABEL } from "../lib/data.js";
 
 export function ProgramsSheet({ payload, onClose }) {
   const { store, setStore, flash, undoable, open, setTab, ask } = useApp();
@@ -92,6 +92,7 @@ export function ProgramsSheet({ payload, onClose }) {
 }
 
 function ProgramDetail({ prog }) {
+  const { store } = useApp();
   const [openDay, setOpenDay] = useState(0);
   return (
     <>
@@ -107,15 +108,15 @@ function ProgramDetail({ prog }) {
             <button className="list-row tap" onClick={() => setOpenDay(openDay === i ? -1 : i)}>
               <span className="row-icon num" style={{ fontWeight: 700, fontSize: 13 }}>{i + 1}</span>
               <span className="flex1" style={{ fontWeight: 650, textAlign: "left" }}>{d.label}</span>
-              <span className="caption">{d.exercises.length} exercises</span>
+              <span className="caption num">{d.exercises.length} exercises · ~{estimateMinutes(d, store.settings.restDefault)} min</span>
               <Icon name={openDay === i ? "chev-u" : "chev-d"} size={16} style={{ color: "var(--t3)" }} />
             </button>
             {openDay === i && (
               <div style={{ padding: "0 16px 12px 64px" }}>
                 {d.exercises.map((ex, j) => (
                   <div key={j} className="row between" style={{ padding: "7px 0", fontSize: 13.5, borderTop: j ? "1px solid var(--line)" : "none" }}>
-                    <span>{ex.name}{ex.note ? <span className="muted"> · {ex.note}</span> : null}</span>
-                    <span className="num caption">{ex.sets} × {ex.reps}</span>
+                    <span>{ex.name}{ex.isSuperset && ex.nameB ? ` + ${ex.nameB}` : ""}{ex.note ? <span className="muted"> · {ex.note}</span> : null}</span>
+                    <span className="num caption" style={{ whiteSpace: "nowrap", flexShrink: 0, marginLeft: 10 }}>{ex.sets} × {ex.reps}</span>
                   </div>
                 ))}
               </div>

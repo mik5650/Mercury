@@ -29,6 +29,13 @@ Rebuild after changes: `npm run apk` → `apk/Mercury.apk`. Needs JDK 21 + Andro
 **Keep `signing/` safe and private** — it holds the key that lets new versions install over
 the old one without losing data. It is not in git.
 
+## Programs (Train tab › book icon › Library)
+**FST-7 Version Skinny Bitch**: Chest, Back, Legs, Shoulders, Arms, about 45 minutes each. Inspired by
+Hany Rambod's FST-7 and Chris Bumstead: a heavy compound first, slow negatives and deep stretches, then a
+7-set FST-7 finisher (45 s rest, set automatically). Every exercise has its own rest time, so the timer keeps
+the session near 45 minutes. Biceps and calves get a second hit each week. Tap **Start program** to run it,
+or **Save copy** to tweak exercises first.
+
 ## Meal plan (Meals tab)
 The bulk meal plan (5 meals a day). By default the same meals every day, which keeps the grocery list short.
 - **Jour** — tick meals as eaten (they count toward the day's calories), extras, water.

@@ -1,5 +1,45 @@
 // Curated program library
 export const MARKET_PROGRAMS = [
+  // ~45 min a day: every exercise carries its own rest (seconds) so the timer paces the session;
+  // the 7-set FST-7 finishers rest 45 s on their own (see autoRest in data.js).
+  { id: "fst7sb", name: "FST-7 Version Skinny Bitch", author: "Mercury Lab", days: 5, focus: "FST-7 Mass", level: "Intermediate", weeks: 12, accent: "#2DD4BF",
+    tagline: "Hany Rambod's FST-7 finishers, CBum's slow, deep reps. Five days, about 45 minutes each. Built to get huge.",
+    schedule: [
+      { label: "Chest", muscle: "chest", exercises: [
+        { name: "Incline DB Press", sets: 4, reps: "6-10", rest: 150, note: "30° bench · 3 s lowering", primary: ["chest", "shoulder"] },
+        { name: "Machine Chest Press", sets: 3, reps: "8-12", rest: 120, note: "last set to failure", primary: ["chest", "tricep"] },
+        { name: "Dip", sets: 3, reps: "8-12", rest: 90, note: "lean forward · add weight at 12", primary: ["chest", "tricep"] },
+        { name: "Pec Deck", sets: 7, reps: "8-12", note: "FST-7 · stretch and flex between sets", primary: ["chest"] },
+      ]},
+      { label: "Back", muscle: "back", exercises: [
+        { name: "Lat Pulldown", sets: 3, reps: "8-12", rest: 90, note: "full stretch at the top", primary: ["lats", "bicep"] },
+        { name: "Chest-Supported Row", sets: 4, reps: "6-10", rest: 120, note: "heavy · 1 s squeeze", primary: ["back"] },
+        { name: "Cable Row", sets: 3, reps: "10-12", rest: 90, note: "lean in for the stretch", primary: ["lats", "traps"] },
+        { name: "Straight-Arm Pulldown", sets: 7, reps: "10-12", note: "FST-7 · rope, lats only", primary: ["lats"] },
+        { name: "Hammer Curl", sets: 2, reps: "10-12", rest: 60, note: "biceps finisher", primary: ["bicep", "forearm"] },
+      ]},
+      { label: "Legs", muscle: "quad", exercises: [
+        { name: "Leg Extension", sets: 2, reps: "15-20", rest: 45, note: "warm up the knees", primary: ["quad"] },
+        { name: "Hack Squat", sets: 3, reps: "6-10", rest: 150, note: "deep · 3 s lowering", primary: ["quad", "glute"] },
+        { name: "Romanian Deadlift", sets: 3, reps: "8-10", rest: 120, note: "hips back · feel the hams", primary: ["ham", "glute"] },
+        { name: "Leg Curl", sets: 4, reps: "10-12", rest: 60, note: "seated · lean forward", primary: ["ham"] },
+        { name: "Leg Press", sets: 7, reps: "10-15", note: "FST-7 · full depth", primary: ["quad", "glute"] },
+      ]},
+      { label: "Shoulders", muscle: "shoulder", exercises: [
+        { name: "DB Shoulder Press", sets: 4, reps: "6-10", rest: 120, note: "seated · 2 ramp-up sets", primary: ["shoulder", "tricep"] },
+        { name: "Cable Lateral Raise", sets: 3, reps: "12-15", rest: 60, note: "cable behind you · lean away", primary: ["shoulder"] },
+        { name: "Rear Delt Fly", sets: 3, reps: "12-15", rest: 60, note: "reverse pec deck", primary: ["shoulder", "traps"] },
+        { name: "DB Lateral Raise", sets: 7, reps: "10-15", note: "FST-7 · or machine laterals", primary: ["shoulder"] },
+        { name: "Standing Calf Raise", sets: 3, reps: "10-15", rest: 60, note: "2 s pause at the bottom", primary: ["calf"] },
+      ]},
+      { label: "Arms", muscle: "bicep", exercises: [
+        { name: "Close-Grip Bench", sets: 3, reps: "8-10", rest: 120, isSuperset: true, nameB: "EZ-Bar Curl", note: "heavy superset", primary: ["tricep", "chest"] },
+        { name: "Incline DB Curl", sets: 3, reps: "10-12", rest: 75, isSuperset: true, nameB: "Overhead Tricep Ext", note: "superset · deep stretch", primary: ["bicep"] },
+        { name: "Cable Curl", sets: 7, reps: "8-12", isSuperset: true, nameB: "Tricep Pushdown", note: "FST-7 superset", primary: ["bicep"] },
+        { name: "Seated Calf Raise", sets: 3, reps: "12-15", rest: 45, note: "slow · full stretch", primary: ["calf"] },
+      ]},
+    ],
+  },
   { id: "ppl", name: "Push Pull Legs", author: "Mercury Lab", days: 6, focus: "Hypertrophy", level: "Intermediate", weeks: 8, accent: "#FF6B3D",
     tagline: "Six days. Maximum frequency. Built for size.",
     schedule: [
