@@ -734,10 +734,11 @@ export function autoRest(sets, restDefault) {
 export function exerciseRest(ex, restDefault) {
   return ex.rest || autoRest(ex.sets, restDefault);
 }
-// ~45s per set of work + rest between sets
+// Session length counted set by set: ~45 s of work per set (a set takes 30-60 s) plus that set's rest.
+// No padding on top, so the number matches what you would add up yourself.
 export function estimateMinutes(day, restDefault = 90) {
   const secs = (day.exercises || []).reduce((a, ex) => a + ex.sets * ((ex.isSuperset ? 90 : 45) + exerciseRest(ex, restDefault)), 0);
-  return Math.max(10, Math.round((secs / 60 + 8) / 5) * 5);
+  return Math.round(secs / 60);
 }
 export function dayMuscles(day) {
   const set = new Set();

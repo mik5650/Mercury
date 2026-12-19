@@ -1,8 +1,9 @@
 // Curated program library
 export const MARKET_PROGRAMS = [
-  // FST-7 bro split, one body part a day, ~45 min. Rest: 120 s on the heavy compounds, 90 s on
-  // everything else, 45 s on the 7-set FST-7 finishers (set automatically, see autoRest in data.js).
-  // Few exercises, 3-4 hard sets each; hamstrings get 7 sets, calves ride along on shoulder day.
+  // FST-7 bro split, one body part a day. Rest: 120 s on the heavy compounds, 90 s on everything
+  // else, 45 s on the 7-set FST-7 finishers (set automatically, see autoRest in data.js).
+  // 3-4 hard sets per exercise; each day adds up to ~45 min as sets × (rest + ~45 s per set).
+  // Hamstrings get 7 sets a week; shrugs and calves ride along on shoulder day.
   { id: "fst7sb", name: "FST-7 Version Skinny Bitch", author: "Mercury Lab", days: 5, focus: "FST-7 Bro Split", level: "Intermediate", weeks: 12, accent: "#2DD4BF",
     tagline: "Hany Rambod's FST-7 bro split, CBum's slow, deep reps. 3-4 hard sets per exercise, about 45 minutes a day. Built to get huge.",
     schedule: [
@@ -10,11 +11,13 @@ export const MARKET_PROGRAMS = [
         { name: "Incline DB Press", sets: 4, reps: "6-10", rest: 120, note: "30° bench · 3 s lowering", primary: ["chest", "shoulder"] },
         { name: "Machine Chest Press", sets: 4, reps: "8-12", rest: 90, note: "last set to failure", primary: ["chest", "tricep"] },
         { name: "Dip", sets: 3, reps: "8-12", rest: 90, note: "lean forward · add weight at 12", primary: ["chest", "tricep"] },
+        { name: "Cable Flye", sets: 3, reps: "12-15", rest: 90, note: "low to high · upper chest", primary: ["chest"] },
         { name: "Pec Deck", sets: 7, reps: "8-12", note: "FST-7 · stretch and flex between sets", primary: ["chest"] },
       ]},
       { label: "Back", muscle: "back", exercises: [
         { name: "Lat Pulldown", sets: 4, reps: "8-12", rest: 90, note: "wide grip · full stretch at the top", primary: ["lats", "bicep"] },
         { name: "Chest-Supported Row", sets: 4, reps: "6-10", rest: 120, note: "heavy · 1 s squeeze", primary: ["back"] },
+        { name: "DB Row", sets: 3, reps: "8-12", rest: 90, note: "one arm · pull to the hip", primary: ["lats", "traps"] },
         { name: "Cable Row", sets: 3, reps: "10-12", rest: 90, note: "lean in for the stretch", primary: ["lats", "traps"] },
         { name: "Straight-Arm Pulldown", sets: 7, reps: "10-12", note: "FST-7 · rope, lats only", primary: ["lats"] },
       ]},
@@ -23,16 +26,19 @@ export const MARKET_PROGRAMS = [
         { name: "Cable Lateral Raise", sets: 3, reps: "12-15", rest: 90, note: "cable behind you · lean away", primary: ["shoulder"] },
         { name: "Rear Delt Fly", sets: 3, reps: "12-15", rest: 90, note: "reverse pec deck", primary: ["shoulder", "traps"] },
         { name: "DB Lateral Raise", sets: 7, reps: "10-15", note: "FST-7 · or machine laterals", primary: ["shoulder"] },
+        { name: "Shrug", sets: 3, reps: "10-12", rest: 90, note: "2 s hold at the top", primary: ["traps"] },
         { name: "Standing Calf Raise", sets: 3, reps: "10-15", rest: 90, note: "2 s pause at the bottom", primary: ["calf"] },
       ]},
       { label: "Legs", muscle: "quad", exercises: [
-        { name: "Hack Squat", sets: 4, reps: "6-10", rest: 120, note: "2 ramp-up sets · deep · 3 s lowering", primary: ["quad", "glute"] },
+        { name: "Leg Extension", sets: 3, reps: "12-15", rest: 90, note: "warm up the knees · squeeze the top", primary: ["quad"] },
+        { name: "Hack Squat", sets: 4, reps: "6-10", rest: 120, note: "deep · 3 s lowering", primary: ["quad", "glute"] },
         { name: "Romanian Deadlift", sets: 3, reps: "8-10", rest: 120, note: "hips back · feel the hams", primary: ["ham", "glute"] },
         { name: "Leg Curl", sets: 4, reps: "10-12", rest: 90, note: "seated · lean forward", primary: ["ham"] },
         { name: "Leg Press", sets: 7, reps: "10-15", note: "FST-7 · full depth", primary: ["quad", "glute"] },
       ]},
       { label: "Arms", muscle: "bicep", exercises: [
         { name: "EZ-Bar Curl", sets: 4, reps: "8-10", rest: 90, note: "no swing · 3 s lowering", primary: ["bicep"] },
+        { name: "Hammer Curl", sets: 3, reps: "10-12", rest: 90, note: "neutral grip · slow lowering", primary: ["bicep", "forearm"] },
         { name: "Cable Curl", sets: 7, reps: "8-12", note: "FST-7 · squeeze, full stretch", primary: ["bicep"] },
         { name: "Overhead Tricep Ext", sets: 4, reps: "8-12", rest: 90, note: "cable or DB · deep stretch", primary: ["tricep"] },
         { name: "Tricep Pushdown", sets: 7, reps: "8-12", note: "FST-7 · rope, flex hard", primary: ["tricep"] },
