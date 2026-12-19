@@ -31,8 +31,9 @@ the old one without losing data. It is not in git.
 
 ## Programs (Train tab › book icon › Library)
 **FST-7 Version Skinny Bitch**: an FST-7 bro split, one body part a day: Chest, Back, Shoulders, Legs, Arms.
-Six exercises a day, about 45 minutes each. Inspired by Hany Rambod's FST-7 and Chris Bumstead: heavy
-compounds first, slow negatives and deep stretches, then a 7-set FST-7 finisher. Rest is 2:00 on the heavy
+Four exercises a day with 3-4 hard sets each (calves ride along on shoulder day), about 45 minutes each.
+Inspired by Hany Rambod's FST-7 and Chris Bumstead: heavy compounds first, slow negatives and deep
+stretches, then a 7-set FST-7 finisher. Hamstrings get 7 sets a week. Rest is 2:00 on the heavy
 compounds, 1:30 on everything else and 0:45 on FST-7 sets (set automatically). Tap **Start program** to run
 it, or **Save copy** to tweak exercises first.
 
